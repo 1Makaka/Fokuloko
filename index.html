@@ -31,7 +31,6 @@
         <button class="auth-tab" data-tab="register">Создать героя</button>
       </div>
 
-      <!-- LOGIN FORM -->
       <form id="form-login" class="auth-form active" autocomplete="off">
         <label class="field">
           <span>Имя героя</span>
@@ -42,12 +41,9 @@
           <input type="password" name="password" required minlength="3" placeholder="••••••" />
         </label>
         <div class="auth-error" id="login-error"></div>
-        <button class="btn-primary" type="submit">
-          <span class="btn-text">Войти в мир</span>
-        </button>
+        <button class="btn-primary" type="submit"><span class="btn-text">Войти в мир</span></button>
       </form>
 
-      <!-- REGISTER FORM -->
       <form id="form-register" class="auth-form" autocomplete="off">
         <label class="field">
           <span>Имя героя</span>
@@ -57,7 +53,6 @@
           <span>Заклинание входа (пароль)</span>
           <input type="password" name="password" required minlength="3" placeholder="придумай пароль" />
         </label>
-
         <div class="field">
           <span>Выбери облик</span>
           <div class="gender-pick">
@@ -73,16 +68,13 @@
             </label>
           </div>
         </div>
-
         <div class="auth-error" id="register-error"></div>
-        <button class="btn-primary" type="submit">
-          <span class="btn-text">Создать героя</span>
-        </button>
+        <button class="btn-primary" type="submit"><span class="btn-text">Создать героя</span></button>
       </form>
     </div>
   </section>
 
-  <!-- =========================== MAIN MENU =========================== -->
+  <!-- =========================== MAIN MENU (= boss battles) =========================== -->
   <section id="screen-menu" class="screen">
     <header class="top-bar">
       <div class="player-chip">
@@ -93,99 +85,78 @@
         </div>
       </div>
       <div class="resources">
-        <div class="res res-gold" title="Золото">
-          <div class="res-icon">◈</div>
-          <div class="res-amount" id="res-gold">0</div>
-        </div>
-        <div class="res res-silver" title="Серебро">
-          <div class="res-icon">◇</div>
-          <div class="res-amount" id="res-silver">0</div>
-        </div>
+        <div class="res res-gold" title="Золото"><div class="res-icon">◈</div><div class="res-amount" id="res-gold">0</div></div>
+        <div class="res res-silver" title="Серебро"><div class="res-icon">◇</div><div class="res-amount" id="res-silver">0</div></div>
         <button class="icon-btn" id="btn-logout" title="Выйти">⎋</button>
       </div>
     </header>
 
-    <main class="menu-stage">
-      <div class="menu-title">
-        <div class="title-flourish left"></div>
-        <h2>Главное меню</h2>
-        <div class="title-flourish right"></div>
-      </div>
-
-      <div class="menu-grid">
-        <button class="menu-card card-bosses" data-goto="bosses">
-          <div class="card-glow"></div>
-          <div class="card-art card-art-bosses"></div>
-          <div class="card-name">Битвы с боссами</div>
-          <div class="card-sub">Сразись с владыками тьмы</div>
-        </button>
-
-        <button class="menu-card card-character" data-goto="character">
-          <div class="card-glow"></div>
-          <div class="card-art card-art-character"></div>
-          <div class="card-name">Персонаж</div>
-          <div class="card-sub">Облик и снаряжение</div>
-        </button>
-
-        <button class="menu-card card-shop" data-goto="shop">
-          <div class="card-glow"></div>
-          <div class="card-art card-art-shop"></div>
-          <div class="card-name">Магазин</div>
-          <div class="card-sub">Лавка странствующего торговца</div>
-        </button>
-      </div>
-
-      <div class="server-status">
-        <span class="status-dot" id="status-dot"></span>
-        <span id="status-text">подключение к серверу…</span>
-      </div>
-    </main>
-  </section>
-
-  <!-- =========================== BOSSES =========================== -->
-  <section id="screen-bosses" class="screen sub-screen">
-    <header class="sub-header">
-      <button class="back-btn" data-goto="menu">‹ Меню</button>
+    <div class="menu-title">
+      <div class="title-flourish left"></div>
       <h2>Битвы с боссами</h2>
-      <div class="resources mini">
-        <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-2">0</span></div>
-        <div class="res res-silver"><span class="res-icon">◇</span><span id="res-silver-2">0</span></div>
-      </div>
-    </header>
+      <div class="title-flourish right"></div>
+    </div>
+    <p class="menu-subtitle">Каждый владыка прячется за своими прислужниками. Прорубись сквозь них — и встреться с самим хозяином.</p>
+
     <div class="boss-list" id="boss-list"></div>
+
+    <div class="server-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">подключение к серверу…</span>
+    </div>
   </section>
 
   <!-- =========================== BOSS FIGHT =========================== -->
   <section id="screen-fight" class="screen sub-screen">
     <header class="sub-header">
-      <button class="back-btn" data-goto="bosses">‹ Отступить</button>
+      <button class="back-btn" data-goto="menu">‹ Отступить</button>
       <h2 id="fight-title">Битва</h2>
-      <div></div>
+      <div class="wave-pill" id="wave-pill">волна 1 / 1</div>
     </header>
+
+    <div class="wave-banner" id="wave-banner"></div>
+
     <div class="fight-stage">
       <div class="fighter player-fighter">
         <div class="fighter-art" id="fight-player-art"></div>
         <div class="hp-bar"><div class="hp-fill" id="player-hp"></div><div class="hp-text" id="player-hp-text"></div></div>
+        <div class="resource-bar rage-bar"><div class="resource-fill" id="player-rage"></div><div class="resource-text" id="player-rage-text">0 / 100 ярости</div></div>
         <div class="fighter-name" id="fight-player-name">Герой</div>
       </div>
+
       <div class="vs-rune">⚔</div>
-      <div class="fighter enemy-fighter">
-        <div class="fighter-art" id="fight-boss-art"></div>
-        <div class="hp-bar"><div class="hp-fill enemy" id="boss-hp"></div><div class="hp-text" id="boss-hp-text"></div></div>
-        <div class="fighter-name" id="fight-boss-name">Босс</div>
+
+      <div class="enemy-column" id="enemy-column">
+        <!-- enemy cards inserted here -->
       </div>
     </div>
+
     <div class="combat-log" id="combat-log"></div>
-    <div class="fight-actions">
-      <button class="btn-primary" id="btn-attack"><span class="btn-text">Атаковать</span></button>
-      <button class="btn-secondary" id="btn-flee">Отступить</button>
+
+    <div class="action-bar" id="action-bar">
+      <button class="action act-strike" data-action="strike">
+        <span class="act-name">Удар</span>
+        <span class="act-cost">+15 ярости</span>
+      </button>
+      <button class="action act-heavy" data-action="heavy">
+        <span class="act-name">Сокрушение</span>
+        <span class="act-cost">−40 ярости</span>
+      </button>
+      <button class="action act-block" data-action="block">
+        <span class="act-name">Защита</span>
+        <span class="act-cost">−50% урона</span>
+      </button>
+      <button class="action act-potion" data-action="potion">
+        <span class="act-name">Зелье</span>
+        <span class="act-cost"><span id="potion-count">0</span> ✕</span>
+      </button>
     </div>
   </section>
 
   <!-- =========================== CHARACTER =========================== -->
   <section id="screen-character" class="screen sub-screen">
     <header class="sub-header">
-      <button class="back-btn" data-goto="menu">‹ Меню</button>
+      <button class="back-btn" data-goto="menu">‹ В меню</button>
       <h2>Персонаж</h2>
       <div class="resources mini">
         <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-3">0</span></div>
@@ -208,6 +179,7 @@
           <div class="stat-row"><span>❤ Здоровье</span><b id="stat-hp">100</b></div>
           <div class="stat-row"><span>⚔ Атака</span><b id="stat-atk">10</b></div>
           <div class="stat-row"><span>🛡 Защита</span><b id="stat-def">5</b></div>
+          <div class="stat-row"><span>🧪 Зелья</span><b id="stat-potions">0</b></div>
         </div>
         <div class="stat-block">
           <div class="stat-title">Снаряжение</div>
@@ -225,18 +197,41 @@
   <!-- =========================== SHOP =========================== -->
   <section id="screen-shop" class="screen sub-screen">
     <header class="sub-header">
-      <button class="back-btn" data-goto="menu">‹ Меню</button>
+      <button class="back-btn" data-goto="menu">‹ В меню</button>
       <h2>Лавка торговца</h2>
       <div class="resources mini">
         <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-4">0</span></div>
         <div class="res res-silver"><span class="res-icon">◇</span><span id="res-silver-4">0</span></div>
       </div>
     </header>
-    <div class="shop-greet">
-      «Подходи, странник… есть у меня кое-что для воина твоего пути.»
-    </div>
+    <div class="shop-greet">«Подходи, странник… есть у меня кое-что для воина твоего пути.»</div>
+    <div class="shop-extras" id="shop-extras"></div>
     <div class="shop-sets" id="shop-sets"></div>
   </section>
+
+  <!-- =========================== BOTTOM NAV =========================== -->
+  <nav class="bottom-nav" id="bottom-nav" hidden>
+    <button class="nav-btn" data-goto="menu" data-screen="menu">
+      <div class="nav-icon" data-icon="battles"></div>
+      <div class="nav-label">Битвы</div>
+    </button>
+    <button class="nav-btn" data-goto="character" data-screen="character">
+      <div class="nav-icon" data-icon="char"></div>
+      <div class="nav-label">Персонаж</div>
+    </button>
+    <button class="nav-btn" data-goto="shop" data-screen="shop">
+      <div class="nav-icon" data-icon="shop"></div>
+      <div class="nav-label">Магазин</div>
+    </button>
+  </nav>
+
+  <!-- Wave transition overlay -->
+  <div id="wave-overlay" class="wave-overlay">
+    <div class="wave-overlay-inner">
+      <div class="wave-overlay-label" id="wave-overlay-label">Волна 1</div>
+      <div class="wave-overlay-title" id="wave-overlay-title">Стража</div>
+    </div>
+  </div>
 
   <!-- toast -->
   <div id="toast" class="toast"></div>
