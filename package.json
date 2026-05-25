@@ -1,0 +1,13 @@
+{
+  "name": "fokuloko",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fokuloko — atmospheric dark-fantasy online mini-MMO (boss battles + shop).",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
