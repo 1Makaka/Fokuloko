@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fokuloko — Тёмные земли</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Marcellus&family=Uncial+Antiqua&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="bg-layer">
+    <div class="bg-fog"></div>
+    <div class="bg-runes"></div>
+    <div class="bg-particles" id="particles"></div>
+  </div>
+
+  <!-- =========================== AUTH =========================== -->
+  <section id="screen-auth" class="screen active">
+    <div class="auth-card">
+      <div class="game-title">
+        <div class="title-flourish left"></div>
+        <h1>Fokuloko</h1>
+        <div class="title-flourish right"></div>
+      </div>
+      <p class="subtitle">Тёмные земли ждут своего героя</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Войти</button>
+        <button class="auth-tab" data-tab="register">Создать героя</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" class="auth-form active" autocomplete="off">
+        <label class="field">
+          <span>Имя героя</span>
+          <input type="text" name="username" required maxlength="20" placeholder="введите имя" />
+        </label>
+        <label class="field">
+          <span>Заклинание входа (пароль)</span>
+          <input type="password" name="password" required minlength="3" placeholder="••••••" />
+        </label>
+        <div class="auth-error" id="login-error"></div>
+        <button class="btn-primary" type="submit">
+          <span class="btn-text">Войти в мир</span>
+        </button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="form-register" class="auth-form" autocomplete="off">
+        <label class="field">
+          <span>Имя героя</span>
+          <input type="text" name="username" required maxlength="20" placeholder="как тебя зовут?" />
+        </label>
+        <label class="field">
+          <span>Заклинание входа (пароль)</span>
+          <input type="password" name="password" required minlength="3" placeholder="придумай пароль" />
+        </label>
+
+        <div class="field">
+          <span>Выбери облик</span>
+          <div class="gender-pick">
+            <label class="gender-card">
+              <input type="radio" name="gender" value="male" checked />
+              <div class="gender-art" data-gender="male"></div>
+              <div class="gender-label">Воин</div>
+            </label>
+            <label class="gender-card">
+              <input type="radio" name="gender" value="female" />
+              <div class="gender-art" data-gender="female"></div>
+              <div class="gender-label">Воительница</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="auth-error" id="register-error"></div>
+        <button class="btn-primary" type="submit">
+          <span class="btn-text">Создать героя</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================== MAIN MENU =========================== -->
+  <section id="screen-menu" class="screen">
+    <header class="top-bar">
+      <div class="player-chip">
+        <div class="player-portrait" id="top-portrait"></div>
+        <div class="player-meta">
+          <div class="player-name" id="top-name">Герой</div>
+          <div class="player-level">Уровень <span id="top-level">1</span></div>
+        </div>
+      </div>
+      <div class="resources">
+        <div class="res res-gold" title="Золото">
+          <div class="res-icon">◈</div>
+          <div class="res-amount" id="res-gold">0</div>
+        </div>
+        <div class="res res-silver" title="Серебро">
+          <div class="res-icon">◇</div>
+          <div class="res-amount" id="res-silver">0</div>
+        </div>
+        <button class="icon-btn" id="btn-logout" title="Выйти">⎋</button>
+      </div>
+    </header>
+
+    <main class="menu-stage">
+      <div class="menu-title">
+        <div class="title-flourish left"></div>
+        <h2>Главное меню</h2>
+        <div class="title-flourish right"></div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card card-bosses" data-goto="bosses">
+          <div class="card-glow"></div>
+          <div class="card-art card-art-bosses"></div>
+          <div class="card-name">Битвы с боссами</div>
+          <div class="card-sub">Сразись с владыками тьмы</div>
+        </button>
+
+        <button class="menu-card card-character" data-goto="character">
+          <div class="card-glow"></div>
+          <div class="card-art card-art-character"></div>
+          <div class="card-name">Персонаж</div>
+          <div class="card-sub">Облик и снаряжение</div>
+        </button>
+
+        <button class="menu-card card-shop" data-goto="shop">
+          <div class="card-glow"></div>
+          <div class="card-art card-art-shop"></div>
+          <div class="card-name">Магазин</div>
+          <div class="card-sub">Лавка странствующего торговца</div>
+        </button>
+      </div>
+
+      <div class="server-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">подключение к серверу…</span>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================== BOSSES =========================== -->
+  <section id="screen-bosses" class="screen sub-screen">
+    <header class="sub-header">
+      <button class="back-btn" data-goto="menu">‹ Меню</button>
+      <h2>Битвы с боссами</h2>
+      <div class="resources mini">
+        <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-2">0</span></div>
+        <div class="res res-silver"><span class="res-icon">◇</span><span id="res-silver-2">0</span></div>
+      </div>
+    </header>
+    <div class="boss-list" id="boss-list"></div>
+  </section>
+
+  <!-- =========================== BOSS FIGHT =========================== -->
+  <section id="screen-fight" class="screen sub-screen">
+    <header class="sub-header">
+      <button class="back-btn" data-goto="bosses">‹ Отступить</button>
+      <h2 id="fight-title">Битва</h2>
+      <div></div>
+    </header>
+    <div class="fight-stage">
+      <div class="fighter player-fighter">
+        <div class="fighter-art" id="fight-player-art"></div>
+        <div class="hp-bar"><div class="hp-fill" id="player-hp"></div><div class="hp-text" id="player-hp-text"></div></div>
+        <div class="fighter-name" id="fight-player-name">Герой</div>
+      </div>
+      <div class="vs-rune">⚔</div>
+      <div class="fighter enemy-fighter">
+        <div class="fighter-art" id="fight-boss-art"></div>
+        <div class="hp-bar"><div class="hp-fill enemy" id="boss-hp"></div><div class="hp-text" id="boss-hp-text"></div></div>
+        <div class="fighter-name" id="fight-boss-name">Босс</div>
+      </div>
+    </div>
+    <div class="combat-log" id="combat-log"></div>
+    <div class="fight-actions">
+      <button class="btn-primary" id="btn-attack"><span class="btn-text">Атаковать</span></button>
+      <button class="btn-secondary" id="btn-flee">Отступить</button>
+    </div>
+  </section>
+
+  <!-- =========================== CHARACTER =========================== -->
+  <section id="screen-character" class="screen sub-screen">
+    <header class="sub-header">
+      <button class="back-btn" data-goto="menu">‹ Меню</button>
+      <h2>Персонаж</h2>
+      <div class="resources mini">
+        <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-3">0</span></div>
+        <div class="res res-silver"><span class="res-icon">◇</span><span id="res-silver-3">0</span></div>
+      </div>
+    </header>
+    <div class="character-stage">
+      <div class="char-portrait-wrap">
+        <div class="char-frame"></div>
+        <div class="char-art" id="char-art"></div>
+        <div class="char-name-plate" id="char-name-plate">Имя</div>
+      </div>
+      <div class="char-panel">
+        <div class="stat-block">
+          <div class="stat-row"><span>Уровень</span><b id="stat-level">1</b></div>
+          <div class="stat-row"><span>Опыт</span><b id="stat-exp">0 / 100</b></div>
+          <div class="exp-bar"><div class="exp-fill" id="exp-fill"></div></div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-row"><span>❤ Здоровье</span><b id="stat-hp">100</b></div>
+          <div class="stat-row"><span>⚔ Атака</span><b id="stat-atk">10</b></div>
+          <div class="stat-row"><span>🛡 Защита</span><b id="stat-def">5</b></div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-title">Снаряжение</div>
+          <div class="equip-grid">
+            <div class="equip-slot" data-slot="head"><div class="equip-label">Голова</div><div class="equip-name" id="eq-head">—</div></div>
+            <div class="equip-slot" data-slot="armor"><div class="equip-label">Доспех</div><div class="equip-name" id="eq-armor">—</div></div>
+            <div class="equip-slot" data-slot="weapon"><div class="equip-label">Оружие</div><div class="equip-name" id="eq-weapon">—</div></div>
+            <div class="equip-slot" data-slot="boots"><div class="equip-label">Сапоги</div><div class="equip-name" id="eq-boots">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== SHOP =========================== -->
+  <section id="screen-shop" class="screen sub-screen">
+    <header class="sub-header">
+      <button class="back-btn" data-goto="menu">‹ Меню</button>
+      <h2>Лавка торговца</h2>
+      <div class="resources mini">
+        <div class="res res-gold"><span class="res-icon">◈</span><span id="res-gold-4">0</span></div>
+        <div class="res res-silver"><span class="res-icon">◇</span><span id="res-silver-4">0</span></div>
+      </div>
+    </header>
+    <div class="shop-greet">
+      «Подходи, странник… есть у меня кое-что для воина твоего пути.»
+    </div>
+    <div class="shop-sets" id="shop-sets"></div>
+  </section>
+
+  <!-- toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/svg.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
